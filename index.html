@@ -9,15 +9,14 @@
   <meta property="og:title" content="Arrange the Cans">
   <meta property="og:description" content="Match the hidden order of the cans. Check only tells you how many are right.">
   <!-- <meta property="og:image" content="assets/preview-game.png"> -->
-  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="icon" href="assets/icons/icon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
   <link rel="stylesheet" href="styles/fonts.css">
   <link rel="stylesheet" href="styles/logo-style.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/scene.css">
-  <link rel="stylesheet" href="styles/panels.css">
+  <link rel="stylesheet" href="styles/panel.css">
 </head>
 <body>
   <header class="site-header">
@@ -61,9 +60,58 @@
       <h1 class="site-title">Arrange the Cans</h1>
       <p class="tagline">A LOTUS Puzzle Game</p>
       <p class="watermark">Made by 
-        <a href="https://www.linkedin.com/in/koustab-koley/">@Koustab Koley</a>
+        <a href="https://www.linkedin.com/in/koustab-koley/" target="_blank" rel="noopener noreferrer">@Koustab Koley</a>
       </p>
     </div>
   </header>
+   <main class="app">
+    <section id="start-panel" class="start-panel" aria-label="Game setup">
+      <div class="cabinet cabinet-mini" aria-hidden="true">
+        <div id="menu-shelf" class="shelf menu-shelf"></div>
+      </div>
+
+      <p class="option-label">Difficulty</p>
+      <div class="mode-grid" id="mode-options">
+        <button type="button" class="mode-btn" data-mode="easy" aria-pressed="false">
+          <span class="mode-top"><span class="mode-name">Easy</span><span class="pips" data-count="4"></span></span>
+          <span class="mode-desc">4 cans · unlimited checks</span>
+        </button>
+        <button type="button" class="mode-btn selected" data-mode="medium" aria-pressed="true">
+          <span class="mode-top"><span class="mode-name">Medium</span><span class="pips" data-count="6"></span></span>
+          <span class="mode-desc">6 cans · 20 checks</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="hard" aria-pressed="false">
+          <span class="mode-top"><span class="mode-name">Hard</span><span class="pips" data-count="8"></span></span>
+          <span class="mode-desc">8 cans · 30 checks</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="custom" aria-pressed="false">
+          <span class="mode-top"><span class="mode-name">Custom</span><span class="mode-icon"><i data-icon="sliders"></i></span></span>
+          <span class="mode-desc">3-12 cans · your rules</span>
+        </button>
+      </div>
+
+      <div id="custom-panel" class="custom-panel" inert>
+        <div class="custom-inner">
+          <div class="custom-box">
+            <label class="custom-row" for="cans-range">
+              <span>Number of cans</span><output id="cans-value" for="cans-range">6</output>
+            </label>
+            <input type="range" id="cans-range" min="3" max="12" value="6">
+            <label class="custom-row" for="unlimited-toggle">
+              <span>Unlimited checks</span><input type="checkbox" id="unlimited-toggle" class="switch">
+            </label>
+            <p id="custom-checks" class="custom-checks"></p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="start-btn" class="primary-btn big">Start game</button>
+
+      <div class="menu-tools">
+        <button type="button" id="help-btn" class="ghost-btn"><i data-icon="help"></i>How to play</button>
+        <button type="button" id="settings-btn" class="ghost-btn"><i data-icon="sliders"></i>Settings</button>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
