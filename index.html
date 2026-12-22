@@ -253,5 +253,45 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <clipPath id="can-clip">
+        <path d="M12,12 C12,17 6,19 6,25 L6,104 L58,104 L58,25 C58,19 52,17 52,12 Z"/>
+      </clipPath>
+      <linearGradient id="can-shade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity="0.62"/>
+        <stop offset="0.12" stop-color="#000" stop-opacity="0.22"/>
+        <stop offset="0.22" stop-color="#fff" stop-opacity="0.08"/>
+        <stop offset="0.29" stop-color="#fff" stop-opacity="0.62"/>
+        <stop offset="0.34" stop-color="#fff" stop-opacity="0.12"/>
+        <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="0.66" stop-color="#000" stop-opacity="0.06"/>
+        <stop offset="0.75" stop-color="#fff" stop-opacity="0.2"/>
+        <stop offset="0.8" stop-color="#000" stop-opacity="0.08"/>
+        <stop offset="0.91" stop-color="#000" stop-opacity="0.38"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0.68"/>
+      </linearGradient>
+      <linearGradient id="can-shoulder" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="can-metal" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#6f757d"/>
+        <stop offset="0.28" stop-color="#f4f6f8"/>
+        <stop offset="0.5" stop-color="#c3c8ce"/>
+        <stop offset="0.75" stop-color="#e6e9ec"/>
+        <stop offset="1" stop-color="#6b7179"/>
+      </linearGradient>
+      <linearGradient id="can-lid" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#8f959c"/>
+        <stop offset="1" stop-color="#d5d9dd"/>
+      </linearGradient>
+      <linearGradient id="can-sheen" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#fff" stop-opacity="0.75"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
 </body>
 </html>
