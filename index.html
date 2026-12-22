@@ -216,5 +216,42 @@
       </div>
     </form>
   </dialog>
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="settings-title">Settings</h2>
+        <button type="submit" class="ghost-btn icon-only" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div class="setting">
+        <span class="setting-name">Cabinet<small>Change the look of the shelves</small></span>
+        <div class="segmented" data-setting="theme" role="group" aria-label="Cabinet theme">
+          <button type="button" data-value="chiller">Chiller</button>
+          <button type="button" data-value="walnut">Walnut</button>
+        </div>
+      </div>
+      <label class="setting" for="set-sound">
+        <span class="setting-name">Sound<small>Clinks, clicks and fanfares</small></span>
+        <input type="checkbox" id="set-sound" class="switch">
+      </label>
+      <label id="haptics-row" class="setting" for="set-haptics">
+        <span class="setting-name">Vibration<small>Little buzzes on your phone</small></span>
+        <input type="checkbox" id="set-haptics" class="switch">
+      </label>
+      <div class="setting">
+        <span class="setting-name">Motion<small>Auto follows your device setting</small></span>
+        <div class="segmented" data-setting="motion" role="group" aria-label="Motion">
+          <button type="button" data-value="auto">Auto</button>
+          <button type="button" data-value="full">Full</button>
+          <button type="button" data-value="reduced">Reduced</button>
+        </div>
+      </div>
+      <label class="setting" for="set-hints">
+        <span class="setting-name">Keyboard hints<small>Shown under the shelf on computers</small></span>
+        <input type="checkbox" id="set-hints" class="switch">
+      </label>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
 </body>
 </html>
