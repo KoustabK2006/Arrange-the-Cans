@@ -69,7 +69,6 @@
       <div class="cabinet cabinet-mini" aria-hidden="true">
         <div id="menu-shelf" class="shelf menu-shelf"></div>
       </div>
-
       <p class="option-label">Difficulty</p>
       <div class="mode-grid" id="mode-options">
         <button type="button" class="mode-btn" data-mode="easy" aria-pressed="false">
@@ -89,7 +88,6 @@
           <span class="mode-desc">3-12 cans · your rules</span>
         </button>
       </div>
-
       <div id="custom-panel" class="custom-panel" inert>
         <div class="custom-inner">
           <div class="custom-box">
@@ -104,9 +102,7 @@
           </div>
         </div>
       </div>
-
       <button type="button" id="start-btn" class="primary-btn big">Start game</button>
-
       <div class="menu-tools">
         <button type="button" id="help-btn" class="ghost-btn"><i data-icon="help"></i>How to play</button>
         <button type="button" id="settings-btn" class="ghost-btn"><i data-icon="sliders"></i>Settings</button>
@@ -123,7 +119,6 @@
         <div class="stat"><span class="stat-label">Moves</span><span id="moves-info" class="stat-value"></span></div>
         <div class="stat"><span class="stat-label">Time</span><span id="time-info" class="stat-value"></span></div>
       </div>
-
       <div class="cabinet">
         <span class="plaque">Hidden order</span>
         <div id="hidden-shelf" class="shelf hidden-shelf" aria-label="Hidden cans, in boxes"></div>
@@ -132,7 +127,6 @@
         <span class="plaque">Your shelf</span>
         <div id="player-shelf" class="shelf player-shelf" aria-label="Your cans: drag a can, or select two cans, to swap them"></div>
       </div>
-
       <div id="controls" class="controls">
         <button type="button" id="undo-btn" class="ghost-btn icon-only round" aria-label="Undo last move" title="Undo (U)"><i data-icon="undo"></i></button>
         <div class="scoreboard" aria-hidden="true">
@@ -163,7 +157,6 @@
           <button type="button" id="menu-btn" class="ghost-btn">Menu</button>
         </div>
       </div>
-
       <details id="log" class="log" hidden>
         <summary><span>Check log</span><span id="log-count" class="log-count">0</span></summary>
         <p class="log-note">Every arrangement you've checked. <span class="nowrap">Tap ↺ to set your shelf back to one.</span></p>
@@ -171,5 +164,37 @@
       </details>
     </section>
   </main>
+  <dialog id="confirm-dialog" class="dialog small-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" id="confirm-cancel" class="ghost-btn">Cancel</button>
+        <button type="submit" value="ok" id="confirm-ok" class="primary-btn">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog" class="dialog" aria-labelledby="help-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="help-title">How to play</h2>
+        <button type="submit" class="ghost-btn icon-only" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <ol class="help-steps">
+        <li>
+          <div class="demo-shelf" data-demo="0,4,7,2"></div>
+          <div><strong>The hidden shelf</strong> holds the same cans as yours, boxed up in a secret order.</div>
+        </li>
+        <li>
+          <div class="demo-shelf swap-demo" data-demo="4,0,2,7"></div>
+          <div><strong>Swap cans</strong> by dragging one onto another, or tap two cans. No can starts in its right spot.</div>
+        </li>
+        <li>
+          <div class="demo-led"><span class="led">2/4</span><span class="led-label">correct</span></div>
+          <div><strong>Press Check.</strong> The panel tells you <em>how many</em> cans are in the right spot. Never <em>which</em> ones. That's the puzzle.</div>
+        </li>
+      </ol>
+    </form>
+  </dialog>
 </body>
 </html>
