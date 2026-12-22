@@ -149,6 +149,26 @@
         <kbd>C</kbd> check ·
         <kbd>U</kbd> undo
       </p>
+      <div id="result-panel" class="result-panel" hidden>
+        <p id="result-title" class="result-title"></p>
+        <div id="result-grade" class="grade-stamp"></div>
+        <dl class="result-figures">
+          <div><dt>Checks</dt><dd id="r-checks"></dd></div>
+          <div><dt>Moves</dt><dd id="r-moves"></dd></div>
+          <div><dt>Time</dt><dd id="r-time"></dd></div>
+        </dl>
+        <div class="result-actions">
+          <button type="button" id="play-again-btn" class="primary-btn"><i data-icon="play"></i>Play again</button>
+          <button type="button" id="share-btn" class="ghost-btn"><i data-icon="share"></i>Share</button>
+          <button type="button" id="menu-btn" class="ghost-btn">Menu</button>
+        </div>
+      </div>
+
+      <details id="log" class="log" hidden>
+        <summary><span>Check log</span><span id="log-count" class="log-count">0</span></summary>
+        <p class="log-note">Every arrangement you've checked. <span class="nowrap">Tap ↺ to set your shelf back to one.</span></p>
+        <ol id="log-list" class="log-list"></ol>
+      </details>
     </section>
   </main>
 </body>
