@@ -1,0 +1,45 @@
+/* Base: theme tokens, page, header, buttons, form controls, start menu */
+
+:root {
+  --bg: #0e0b09;
+  --page-glow: rgba(255, 170, 80, 0.18);
+  --text: #f4ece3;
+  --muted: #a8998a;
+  --line: rgba(255, 255, 255, 0.09);
+  --card: rgba(32, 25, 20, 0.82);
+  --surface: #1d1611;
+  --accent: #ffb648;
+  --btn-top: #ffd27a;
+  --btn-mid: #ffb648;
+  --btn-bottom: #f09a2a;
+  --btn-base: #a5611a;
+  --btn-glow: rgba(240, 154, 42, 0.28);
+  --btn-ink: #2b1703;
+  --good: #3ddc84;
+  --bad: #ff5a5f;
+  --lotus: hsl(350, 100%, 75%);
+  --font-ui: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sign: "Bungee", "Outfit", system-ui, sans-serif;
+  --font-label: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --font-led: "Share Tech Mono", Consolas, ui-monospace, monospace;
+  --logo-scale: 0.36;
+  --gap: 0.6rem;
+  --overhead: 6.25rem;
+  color-scheme: dark;
+}
+
+[data-theme="chiller"] {
+  --bg: #070c11;
+  --page-glow: rgba(120, 200, 255, 0.16);
+  --text: #eaf4fa;
+  --muted: #8fa3b1;
+  --card: rgba(16, 26, 34, 0.84);
+  --surface: #101a22;
+  --accent: #7fd8ff;
+  --btn-top: #b9ecff;
+  --btn-mid: #7fd8ff;
+  --btn-bottom: #42b6ea;
+  --btn-base: #1f6f96;
+  --btn-glow: rgba(66, 182, 234, 0.28);
+  --btn-ink: #04202e;
+}
