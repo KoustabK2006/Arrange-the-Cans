@@ -112,6 +112,44 @@
         <button type="button" id="settings-btn" class="ghost-btn"><i data-icon="sliders"></i>Settings</button>
       </div>
     </section>
+    <section id="game-screen" class="game-screen" hidden aria-label="Arrange the Cans game">
+      <div class="hud">
+        <button type="button" id="back-btn" class="ghost-btn"><i data-icon="arrowLeft"></i>Menu</button>
+        <span id="game-info" class="mode-chip"></span>
+        <button type="button" id="sound-btn" class="ghost-btn icon-only"></button>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-label">Checks</span><span id="checks-info" class="stat-value"></span></div>
+        <div class="stat"><span class="stat-label">Moves</span><span id="moves-info" class="stat-value"></span></div>
+        <div class="stat"><span class="stat-label">Time</span><span id="time-info" class="stat-value"></span></div>
+      </div>
+
+      <div class="cabinet">
+        <span class="plaque">Hidden order</span>
+        <div id="hidden-shelf" class="shelf hidden-shelf" aria-label="Hidden cans, in boxes"></div>
+      </div>
+      <div class="cabinet">
+        <span class="plaque">Your shelf</span>
+        <div id="player-shelf" class="shelf player-shelf" aria-label="Your cans: drag a can, or select two cans, to swap them"></div>
+      </div>
+
+      <div id="controls" class="controls">
+        <button type="button" id="undo-btn" class="ghost-btn icon-only round" aria-label="Undo last move" title="Undo (U)"><i data-icon="undo"></i></button>
+        <div class="scoreboard" aria-hidden="true">
+          <span id="score-led" class="led">–</span>
+          <span class="led-label">correct</span>
+        </div>
+        <button type="button" id="check-btn" class="primary-btn big check-btn" title="Check (C)"><i data-icon="checks"></i>Check</button>
+      </div>
+      <p id="game-message" class="message-line" aria-live="polite"></p>
+      <p class="key-hints" aria-hidden="true">
+        <i data-icon="keyboard"></i>
+        <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move ·
+        <kbd>Enter</kbd> pick / swap ·
+        <kbd>C</kbd> check ·
+        <kbd>U</kbd> undo
+      </p>
+    </section>
   </main>
 </body>
 </html>
