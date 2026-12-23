@@ -573,3 +573,45 @@ kbd {
   background: linear-gradient(var(--btn-top), var(--btn-bottom));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 2px 6px rgba(0, 0, 0, 0.5);
 }
+
+.custom-checks {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.menu-tools {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-tools .ghost-btn {
+  font-size: 0.9rem;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --logo-scale: 0.3;
+  }
+
+  .site-header {
+    gap: 0.8rem;
+  }
+
+  .tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+  }
+}
