@@ -31,3 +31,43 @@ function seededRandom(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+function shuffle(items, rand = Math.random) {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function countCorrect(player, secret) {
+  return player.filter((id, i) => id === secret[i]).length;
+}
+
+function createRound(cans, rand = Math.random) {
+  const ids = Array.from({ length: cans }, (_, i) => i);
+  const palette = Array.from({ length: PALETTE_SIZE }, (_, i) => i);
+  const colours = shuffle(palette, rand).slice(0, cans);
+  const secret = shuffle(ids, rand);
+  let player;
+  do {
+    player = shuffle(ids, rand);
+  } while (countCorrect(player, secret) !== 0);
+  return { colours, secret, player };
+}
+
+function gradeFor(checksUsed, limit, won) {
+  if (!won) return "F";
+  const ratio = checksUsed / limit;
+  for (const [max, grade] of GRADES) {
+    if (ratio <= max) return grade;
+  }
+  return "D";
+}
+
+function splitRows(cans) {
+  if (cans <= 6) return [cans];
+  const top = Math.floor(cans / 2);
+  return [top, cans - top];
+}
