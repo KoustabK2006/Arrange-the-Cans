@@ -615,3 +615,24 @@ kbd {
     letter-spacing: 0.24em;
   }
 }
+
+@media (max-width: 480px) {
+  :root {
+    --logo-scale: 0.26;
+    --gap: 0.38rem;
+    --overhead: 3.4rem;
+  }
+
+  .start-panel {
+    padding: 1rem;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
