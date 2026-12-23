@@ -42,3 +42,27 @@ test("grades follow the approved percentages", () => {
   assert.equal(L.gradeFor(3, limit, false), "F");
   assert.equal(L.gradeFor(45, limit, true), "D", "unlimited games over the limit get D, never F");
 });
+
+test("rows split as floor(N/2) on top and ceil(N/2) below after 6 cans", () => {
+  assert.deepEqual(L.splitRows(6), [6]);
+  assert.deepEqual(L.splitRows(7), [3, 4]);
+  assert.deepEqual(L.splitRows(8), [4, 4]);
+  assert.deepEqual(L.splitRows(11), [5, 6]);
+  assert.deepEqual(L.splitRows(12), [6, 6]);
+});
+
+test("time formatting", () => {
+  assert.equal(L.formatTime(0), "0:00");
+  assert.equal(L.formatTime(65_000), "1:05");
+  assert.equal(L.formatTime(3_725_000), "1:02:05");
+});
+
+test("share text is spoiler-free: grades, counts and times only", () => {
+  const text = L.shareText({
+    label: "Hard", cans: 8, unlimited: false, limit: 30,
+    grade: "A", checks: 9, timeMs: 161_000, won: true, scores: [0, 2, 3, 3, 5, 7]
+  });
+  assert.match(text, /Hard \(8 cans\)/);
+  assert.match(text, /A · 9\/30 checks · ⏱ 2:41/);
+  assert.match(text, /0→2→3→3→5→7/);
+});
