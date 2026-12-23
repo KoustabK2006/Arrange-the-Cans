@@ -66,3 +66,19 @@ const Sound = (() => {
     boxes: () => play((t) => {
       for (let i = 0; i < 4; i++) noise(t + i * 0.09, 0.12, 900, 0.05, 1);
     }),
+    win: () => play((t) => {
+      [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.1, 0.45, "triangle", 0.09));
+      tone(2093, t + 0.55, 0.6, "sine", 0.03);
+    }),
+    lose: () => play((t) => {
+      [392, 330, 262].forEach((f, i) => tone(f, t + i * 0.17, 0.45, "sawtooth", 0.035));
+    })
+  };
+})();
+
+const Haptics = {
+  supported: typeof navigator !== "undefined" && "vibrate" in navigator,
+  buzz(pattern) {
+    if (this.supported && Settings.get("haptics")) navigator.vibrate(pattern);
+  }
+};
