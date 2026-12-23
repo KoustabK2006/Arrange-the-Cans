@@ -176,3 +176,51 @@ kbd {
   text-shadow: 0 0 22px var(--page-glow), 0 0 22px rgba(255, 170, 80, 0.25), 0 3px 0 rgba(0, 0, 0, 0.6);
   cursor: default;
 }
+
+.tagline {
+  margin: 0.35rem 0 0;
+  font-family: "Josefin Sans", var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lotus);
+  text-shadow: 0 0 12px hsl(350 100% 70% / 0.6);
+}
+
+.watermark {
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin-top 0.25s ease;
+}
+
+.title-block:hover .watermark,
+.title-block:focus-within .watermark {
+  margin-top: 0.25rem;
+  max-height: 2rem;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.watermark a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
