@@ -155,7 +155,7 @@ body {
 .status {
     width: 20rem;
     aspect-ratio: 1;
-    border-radius: 50%;
+    border-radius: 1.7rem;
     position: absolute;
     background-color: hsl(350, 100%, 82%);
     display: grid;

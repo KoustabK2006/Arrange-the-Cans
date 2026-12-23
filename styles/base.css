@@ -127,7 +127,6 @@ kbd {
   white-space: nowrap;
 }
 
-
 .site-header {
   position: relative;
   z-index: 2;
@@ -136,4 +135,44 @@ kbd {
   justify-content: center;
   gap: 1.1rem;
   margin-bottom: 1.4rem;
+}
+
+.logo-mount {
+  position: relative;
+  flex: none;
+  width: calc(20rem * var(--logo-scale));
+  height: calc(20rem * var(--logo-scale));
+  border-radius: 0.6rem;
+  background:
+    radial-gradient(closest-side, hsl(350 100% 70% / 0.22), transparent),
+    rgba(10, 6, 8, 0.65);
+  box-shadow:
+    0 0 0 1px hsl(350 100% 75% / 0.25),
+    0 0 28px hsl(350 100% 65% / 0.28),
+    0 12px 26px -8px rgba(0, 0, 0, 0.8);
+}
+
+.logo-mount .logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border-color: transparent;
+}
+
+.title-block {
+  text-align: left;
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-sign);
+  font-size: clamp(1.1rem, 5.1vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff4e6;
+  text-shadow: 0 0 22px var(--page-glow), 0 0 22px rgba(255, 170, 80, 0.25), 0 3px 0 rgba(0, 0, 0, 0.6);
+  cursor: default;
 }
