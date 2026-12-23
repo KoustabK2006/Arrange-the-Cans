@@ -71,3 +71,31 @@ function splitRows(cans) {
   const top = Math.floor(cans / 2);
   return [top, cans - top];
 }
+
+function formatTime(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = String(total % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+}
+
+function shareText(result) {
+  const title = `Arrange the Cans · ${result.label} (${result.cans} cans)`;
+  const limit = result.unlimited ? "" : `/${result.limit}`;
+  const trail = result.scores.slice(-12).join("→");
+  const more = result.scores.length > 12 ? "…" : "";
+  return [
+    title,
+    `🥫 ${result.grade} · ${result.checks}${limit} checks · ⏱ ${formatTime(result.timeMs)}`,
+    `${result.won ? "✅" : "❌"} ${more}${trail}`
+  ].join("\n");
+}
+
+if (typeof module !== "undefined") {
+  module.exports = {
+    MIN_CANS, MAX_CANS, PALETTE_SIZE, MODES, GRADES, GRADE_ORDER,
+    checkLimit, seededRandom, shuffle, countCorrect, createRound, gradeFor,
+    splitRows, formatTime, shareText
+  };
+}
