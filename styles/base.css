@@ -444,3 +444,41 @@ kbd {
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
+
+.mode-btn[data-mode="medium"] { --dot: #ffb648; }
+.mode-btn[data-mode="hard"]   { --dot: #ff5a5f; }
+.mode-btn[data-mode="custom"] { --dot: #a98bff; }
+
+.mode-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mode-btn.selected {
+  border-color: var(--dot);
+  background: color-mix(in srgb, var(--dot) 9%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent), 0 10px 24px -10px color-mix(in srgb, var(--dot) 60%, transparent);
+}
+
+.mode-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mode-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--dot) 70%, white);
+}
+
+.mode-icon {
+  display: inline-flex;
+  color: var(--dot);
+}
+
+.mode-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
