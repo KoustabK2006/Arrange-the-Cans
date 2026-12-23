@@ -359,3 +359,42 @@ kbd {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::before {
+  transform: translateX(1.3rem);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.segmented button {
+  padding: 0.38rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button.selected {
+  background: var(--accent);
+  color: var(--btn-ink);
+}
