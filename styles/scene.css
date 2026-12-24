@@ -27,3 +27,52 @@
   --pool: rgba(255, 196, 110, 0.85);
   --glass: none;
 }
+
+[data-theme="chiller"] {
+  --cab-border: #2b343c;
+  --cab-border-top: #59666f;
+  --cab-border-bottom: #1b2228;
+  --cab-light: rgba(170, 225, 255, 0.22);
+  --cab-panel-a: #0f1c25;
+  --cab-panel-b: #081118;
+  --cab-seam: rgba(255, 255, 255, 0.035);
+  --led-strip: #eefaff;
+  --led-glow: rgba(140, 210, 255, 0.8);
+  --led-wash: rgba(120, 200, 255, 0.18);
+  --plank-top: linear-gradient(to bottom, rgba(190, 230, 255, 0.08), rgba(200, 235, 255, 0.28));
+  --plank-grain: rgba(255, 255, 255, 0.05);
+  --plank-face:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px),
+    linear-gradient(to bottom, #e9eef2, #a9b4bd 45%, #6b7782 55%, #4b5660);
+  --plaque-bg: linear-gradient(#ffffff, #cbd3da 48%, #98a4ae 52%, #b9c3cb);
+  --plaque-ink: #17222b;
+  --plaque-shine: rgba(255, 255, 255, 0.7);
+  --screw: radial-gradient(circle at 35% 35%, #ffffff, #55616b);
+  --tag-bg: linear-gradient(#ffffff, #dfe7ee);
+  --tag-ink: #17222b;
+  --pool: rgba(150, 220, 255, 0.85);
+
+  --glass:
+    linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.07) 31%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.04) 64%, transparent 68%);
+}
+
+.cabinet {
+  position: relative;
+  width: 100%;
+  padding: 1.6rem 0.9rem 0.8rem;
+  border: 7px solid var(--cab-border);
+  border-top-color: var(--cab-border-top);
+  border-bottom-color: var(--cab-border-bottom);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, var(--cab-light), transparent 75%),
+    repeating-linear-gradient(90deg, var(--cab-seam) 0 1px, transparent 1px 3.6rem),
+    linear-gradient(var(--cab-panel-a), var(--cab-panel-b));
+  box-shadow:
+    inset 0 22px 30px -18px rgba(0, 0, 0, 0.9),
+    inset 0 -18px 26px -18px rgba(0, 0, 0, 0.8),
+    inset 10px 0 18px -12px rgba(0, 0, 0, 0.8),
+    inset -10px 0 18px -12px rgba(0, 0, 0, 0.8),
+    0 22px 40px -14px rgba(0, 0, 0, 0.85);
+}
