@@ -24,3 +24,42 @@ function fillIcons(root = document) {
     el.outerHTML = icon(el.dataset.icon);
   }
 }
+
+function buildShelf(shelf, cans, options = {}) {
+  shelf.innerHTML = "";
+  shelf.classList.remove("revealed", "locked", "won");
+  const rows = splitRows(cans);
+  shelf.style.setProperty("--per-row", Math.max(...rows));
+  let index = 0;
+  for (const count of rows) {
+    const row = document.createElement("div");
+    row.className = "shelf-row";
+    for (let k = 0; k < count; k++, index++) {
+      const slot = document.createElement("div");
+      slot.className = "slot";
+      slot.dataset.slot = index;
+      const box = options.boxes
+        ? `<div class="cover" style="--i:${index}">
+             <span class="flap flap-l"></span><span class="flap flap-r"></span>
+             <span class="stamp">?</span>
+           </div>`
+        : "";
+      const tag = options.numbers === false ? "" : `<span class="slot-num">${index + 1}</span>`;
+      slot.innerHTML = `<div class="well">${box}</div>${tag}`;
+      row.appendChild(slot);
+    }
+    shelf.appendChild(row);
+  }
+}
+
+const slotEl = (shelf, i) => shelf.querySelector(`.slot[data-slot="${i}"]`);
+const wellAt = (shelf, i) => slotEl(shelf, i).querySelector(".well");
+const canIn = (shelf, i) => wellAt(shelf, i).querySelector(".can");
+const slotOf = (can) => Number(can.closest(".slot").dataset.slot);
+
+function landBounce(can) {
+  const body = can.querySelector(".can-body");
+  body.classList.remove("land");
+  void body.offsetWidth;
+  body.classList.add("land");
+}
