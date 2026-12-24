@@ -114,3 +114,36 @@ const PATTERNS = {
       <circle cx="47" cy="48" r="1.8" fill="#fff" opacity="0.85"/>
       <circle cx="11" cy="50" r="1.2" fill="#fff" opacity="0.85"/>`;
   },
+
+  petals(c, rand) {
+    let out = "";
+    for (let i = 0; i < 9; i++) {
+      const x = 6 + rand() * 52;
+      const y = 28 + rand() * 74;
+      for (let p = 0; p < 5; p++) {
+        const a = (p / 5) * Math.PI * 2;
+        out += `<circle cx="${f1(x + Math.cos(a) * 2)}" cy="${f1(y + Math.sin(a) * 2)}" r="1.3" fill="#fff" opacity="0.38"/>`;
+      }
+    }
+    return out;
+  },
+
+  bands(c) {
+    return `
+      <rect x="0" y="26" width="64" height="5" fill="${c.deep}" opacity="0.65"/>
+      <rect x="0" y="33" width="64" height="1.6" fill="#f3e6d2" opacity="0.6"/>
+      <rect x="0" y="91" width="64" height="1.6" fill="#f3e6d2" opacity="0.6"/>
+      <rect x="0" y="95" width="64" height="9" fill="${c.deep}" opacity="0.65"/>`;
+  }
+};
+
+function canDrops(rand) {
+  let drops = "";
+  for (let i = 0; i < 11; i++) {
+    const x = f1(10 + rand() * 44);
+    const y = f1(28 + rand() * 72);
+    const r = 0.45 + rand() * 1.1;
+    drops += `<ellipse class="drop" cx="${x}" cy="${y}" rx="${r.toFixed(2)}" ry="${(r * 1.35).toFixed(2)}"/>`;
+  }
+  return drops;
+}
