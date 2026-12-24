@@ -63,3 +63,47 @@ function landBounce(can) {
   void body.offsetWidth;
   body.classList.add("land");
 }
+
+function animateFrom(can, from, hop, onDone) {
+  const to = can.getBoundingClientRect();
+  const dx = from.left - to.left;
+  const dy = from.top - to.top;
+  const slot = can.closest(".slot");
+  if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+    if (onDone) onDone();
+    return;
+  }
+  slot.classList.add("moving");
+  const anim = can.animate(
+    [
+      { transform: `translate(${dx}px, ${dy}px)` },
+      { transform: `translate(${dx / 2}px, ${dy / 2 + hop}px)`, offset: 0.5 },
+      { transform: "none" }
+    ],
+    { duration: motionMs(340), easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" }
+  );
+  anim.onfinish = () => {
+    slot.classList.remove("moving");
+    landBounce(can);
+    if (onDone) onDone();
+  };
+}
+
+function flipToArrangement(shelf, arrangement) {
+  const byId = new Map();
+  for (const can of shelf.querySelectorAll(".can")) {
+    byId.set(Number(can.dataset.id), { can, rect: can.getBoundingClientRect() });
+  }
+  arrangement.forEach((id, i) => wellAt(shelf, i).appendChild(byId.get(id).can));
+  let first = true;
+  for (const { can, rect } of byId.values()) {
+    animateFrom(can, rect, -18, () => {
+      if (first) Sound.clink();
+      first = false;
+    });
+  }
+}
+
+function motionMs(ms) {
+  return document.documentElement.classList.contains("reduce-motion") ? 1 : ms;
+}
