@@ -171,3 +171,35 @@
     repeating-linear-gradient(179deg, transparent 0 3px, var(--plank-grain) 3px 4px, transparent 4px 7px),
     var(--plank-top);
 }
+
+.shelf-row::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  bottom: 0;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--plank-face);
+  box-shadow: 0 10px 14px -4px rgba(0, 0, 0, 0.7);
+}
+
+.slot {
+  position: relative;
+  z-index: 1;
+  width: var(--slot-w);
+}
+
+.slot.lifting {
+  z-index: 60;
+}
+
+.slot.moving {
+  z-index: 5;
+}
+
+.well {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 64 / 120;
+}
