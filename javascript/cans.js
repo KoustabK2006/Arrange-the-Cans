@@ -80,3 +80,37 @@ const PATTERNS = {
       <path d="M0,44 C20,34 44,56 64,40 L64,52 C44,66 20,44 0,56 Z" fill="${c.deep}" opacity="0.45"/>
       <path d="M0,76 C20,66 44,88 64,72 L64,84 C44,98 20,76 0,88 Z" fill="#fff" opacity="0.3"/>`;
   },
+  bubbles(c, rand) {
+    let out = "";
+    for (let i = 0; i < 16; i++) {
+      const x = f1(6 + rand() * 52);
+      const y = f1(26 + rand() * 76);
+      const r = f1(1.4 + rand() * 3.6);
+      out += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7"/>`;
+    }
+    return out;
+  },
+
+  stripes(c) {
+    let out = "";
+    for (let x = -70; x < 70; x += 11) {
+      out += `<path d="M${x},120 l60,-120 h5 l-60,120 Z" fill="${c.deep}" opacity="0.42"/>`;
+    }
+    return out;
+  },
+
+  chevron(c) {
+    let out = "";
+    for (let y = 32; y < 110; y += 11) {
+      out += `<polyline points="-2,${y} 32,${y - 9} 66,${y}" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.26"/>`;
+    }
+    return out;
+  },
+
+  splash(c) {
+    return `
+      <path d="M0,24 L64,24 L64,38 C54,46 50,34 40,42 C32,48 26,36 18,44 C10,50 6,40 0,44 Z" fill="#fff" opacity="0.85"/>
+      <path d="M0,104 L64,104 L64,86 C56,80 50,92 40,84 C30,78 24,90 14,84 C8,80 4,86 0,88 Z" fill="${c.deep}" opacity="0.5"/>
+      <circle cx="47" cy="48" r="1.8" fill="#fff" opacity="0.85"/>
+      <circle cx="11" cy="50" r="1.2" fill="#fff" opacity="0.85"/>`;
+  },
