@@ -40,3 +40,43 @@ const PATTERNS = {
     }
     return out;
   },
+
+  zigzag(c) {
+    let out = "";
+    for (const y of [29, 37, 89, 97]) {
+      let pts = "";
+      for (let x = -2, k = 0; x <= 66; x += 5, k++) pts += `${x},${k % 2 ? y - 2.6 : y + 2.6} `;
+      out += `<polyline points="${pts}" fill="none" stroke="${c.deep}" stroke-width="1.8" opacity="0.6"/>`;
+    }
+    return out;
+  },
+
+  leaves(c, rand) {
+    let out = "";
+    for (let i = 0; i < 22; i++) {
+      const x = f1(4 + rand() * 56);
+      const y = f1(26 + rand() * 78);
+      const a = Math.round(rand() * 180);
+      out += `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="1.4" transform="rotate(${a} ${x} ${y})" fill="${c.deep}" opacity="0.45"/>`;
+    }
+    return out;
+  },
+
+  checker(c) {
+    let out = "";
+    for (const top of [25, 92]) {
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 16; col++) {
+          if ((row + col) % 2) continue;
+          out += `<rect x="${col * 4}" y="${top + row * 4}" width="4" height="4" fill="${c.deep}" opacity="0.6"/>`;
+        }
+      }
+    }
+    return out;
+  },
+
+  waves(c) {
+    return `
+      <path d="M0,44 C20,34 44,56 64,40 L64,52 C44,66 20,44 0,56 Z" fill="${c.deep}" opacity="0.45"/>
+      <path d="M0,76 C20,66 44,88 64,72 L64,84 C44,98 20,76 0,88 Z" fill="#fff" opacity="0.3"/>`;
+  },
