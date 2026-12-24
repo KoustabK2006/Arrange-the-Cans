@@ -663,3 +663,45 @@
   font-size: 0.95rem;
   text-align: center;
 }
+
+.key-hints {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  margin: -0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .show-hints .key-hints {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabinet {
+    padding: 1.5rem 0.3rem 0.6rem;
+    border-width: 5px;
+  }
+
+  .shelf-row {
+    padding-inline: 0.2rem;
+  }
+
+  .scoreboard {
+    min-width: 5.2rem;
+    padding-inline: 0.6rem;
+  }
+
+  .controls {
+    gap: 0.6rem;
+  }
+
+  .primary-btn.big.check-btn {
+    padding: 0.85rem 1.3rem;
+  }
+}
