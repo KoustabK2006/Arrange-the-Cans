@@ -203,3 +203,46 @@
   width: 100%;
   aspect-ratio: 64 / 120;
 }
+
+.slot-num {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  z-index: 2;
+  transform: translateX(-50%);
+  min-width: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.slot.drop-target::after {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -10px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--pool), transparent);
+  pointer-events: none;
+}
+
+.slot.vacant::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -4px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.3);
+}
