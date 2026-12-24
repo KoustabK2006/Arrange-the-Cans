@@ -147,3 +147,50 @@ function canDrops(rand) {
   }
   return drops;
 }
+
+function canSVG(colour) {
+  const seed = CAN_COLOURS.indexOf(colour) + 1;
+  const pattern = PATTERNS[colour.pattern](colour, seededRandom(seed * 131));
+  return `
+    <svg class="can-svg" viewBox="0 0 64 120" aria-hidden="true">
+      <path d="${CAN_BASE}" fill="url(#can-metal)"/>
+      <path d="${CAN_BASE}" fill="url(#can-shade)" opacity="0.75"/>
+      <path d="${CAN_BODY}" fill="${colour.hex}"/>
+      <g clip-path="url(#can-clip)">
+        ${pattern}
+        <rect x="0" y="30.5" width="64" height="9" fill="${colour.deep}" opacity="0.55"/>
+        <circle cx="32" cy="64" r="12.2" fill="${colour.deep}" opacity="0.35"/>
+        <circle cx="32" cy="63" r="11.4" fill="${colour.hex}"/>
+        <circle cx="32" cy="63" r="9.2" fill="#ffffff"/>
+        <text x="32" y="67.4" text-anchor="middle" class="can-symbol" fill="${colour.deep}">${colour.symbol}\uFE0E</text>
+        <text x="32.8" y="37.6" text-anchor="middle" class="can-brand" stroke="${colour.deep}">LOTUS</text>
+        <text x="32.4" y="88" text-anchor="middle" class="can-flavour" stroke="${colour.deep}">${colour.name.toUpperCase()}</text>
+        <path d="${CAN_SHOULDER}" fill="url(#can-shoulder)"/>
+        <rect width="64" height="120" fill="url(#can-shade)"/>
+        ${canDrops(seededRandom(seed * 7919))}
+        <rect class="sheen" x="14" y="0" width="12" height="120" fill="url(#can-sheen)"/>
+      </g>
+      <ellipse cx="32" cy="12" rx="20.5" ry="4.8" fill="url(#can-metal)" stroke="#5d636b" stroke-width="0.6"/>
+      <ellipse cx="32" cy="12.7" rx="17" ry="3.5" fill="url(#can-lid)"/>
+      <path d="M22.5,12.4 Q26.5,10.5 30.5,11.5" fill="none" stroke="#6b7179" stroke-width="0.6"/>
+      <rect x="30" y="10.6" width="11" height="3.8" rx="1.9" fill="url(#can-metal)" stroke="#6b7179" stroke-width="0.5"/>
+      <rect x="35.4" y="11.6" width="4.2" height="1.8" rx="0.9" fill="#4f555c"/>
+      <circle cx="31.8" cy="12.5" r="1.1" fill="#a9afb6" stroke="#6b7179" stroke-width="0.4"/>
+    </svg>`;
+}
+
+function makeCan(colourIndex, interactive) {
+  const colour = CAN_COLOURS[colourIndex];
+  const can = document.createElement(interactive ? "button" : "div");
+  can.className = "can";
+  can.dataset.colour = colourIndex;
+  can.style.setProperty("--can", colour.hex);
+  if (interactive) can.type = "button";
+  can.innerHTML = `<span class="can-body">${canSVG(colour)}</span>`;
+  return can;
+}
+
+function canChip(colourIndex) {
+  const c = CAN_COLOURS[colourIndex];
+  return `<span class="chip" style="--can:${c.hex};--deep:${c.deep}" title="${c.name}">${c.symbol}\uFE0E</span>`;
+}
