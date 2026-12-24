@@ -46,3 +46,50 @@ const G = {
   playAgainBtn: $("play-again-btn"),
   shareBtn: $("share-btn")
 };
+
+function newGame(setup) {
+  const round = createRound(setup.cans);
+  Object.assign(game, setup, {
+    limit: checkLimit(setup.cans),
+    colours: round.colours,
+    secret: round.secret,
+    player: round.player,
+    checksUsed: 0,
+    moves: 0,
+    lastChecked: "",
+    history: [],
+    undo: [],
+    selected: null,
+    isOver: false,
+    elapsed: 0,
+    clockStart: null
+  });
+  showGame();
+}
+
+function showGame() {
+  clearTimeout(resultTimer);
+  const n = game.cans;
+  buildShelf(G.hiddenShelf, n, { boxes: true });
+  buildShelf(G.playerShelf, n);
+  game.player.forEach((id, i) => {
+    const can = makeCan(game.colours[id], true);
+    can.dataset.id = id;
+    can.style.setProperty("--i", i);
+    wellAt(G.playerShelf, i).appendChild(can);
+  });
+  refreshLabels();
+
+  const last = game.history[game.history.length - 1];
+  G.led.textContent = last ? `${last.correct}/${n}` : `–/${n}`;
+  G.led.classList.remove("good", "flash");
+  G.message.textContent = last ? describeScore(last.correct) : "Drag a can, or tap two cans, to swap them.";
+  G.result.hidden = true;
+  G.controls.hidden = false;
+  renderLog(false);
+
+  showScreen("game");
+  startClock();
+  updateStatus();
+  canIn(G.playerShelf, 0).focus({ preventScroll: true });
+}
