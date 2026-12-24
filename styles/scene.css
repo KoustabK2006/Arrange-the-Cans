@@ -376,3 +376,48 @@
 .player-shelf .can.selected::after {
   opacity: 1;
 }
+
+.player-shelf .can.dragging {
+  z-index: 50;
+  cursor: grabbing;
+}
+
+.player-shelf .can.dragging .can-body {
+  transform: translateY(-8px) scale(1.14) rotate(var(--tilt, 0deg));
+  filter:
+    drop-shadow(0 20px 14px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 18px var(--can));
+  transition: transform 0.06s linear, filter 0.2s ease;
+}
+
+.player-shelf .can.dragging::before,
+.player-shelf .can.dragging::after {
+  opacity: 0;
+}
+
+.player-shelf .slot.drop-target .can:not(.dragging) .can-body {
+  transform: translateY(-4px) scale(0.95);
+  filter: drop-shadow(0 0 12px var(--can));
+}
+
+.can-body.land {
+  animation: land 0.3s ease-out;
+}
+
+.can:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+.hidden-shelf .can,
+.player-shelf.locked .can {
+  cursor: default;
+  pointer-events: none;
+}
+
+.menu-shelf .can {
+  cursor: default;
+  animation: idle 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
