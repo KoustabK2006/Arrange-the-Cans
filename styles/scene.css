@@ -286,3 +286,51 @@
   pointer-events: none;
   transition: opacity 0.22s ease;
 }
+
+.can-body {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--can) 40%, transparent));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.22s ease, opacity 0.3s ease;
+}
+
+.can-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.can-symbol {
+  font: 700 11px "Segoe UI Symbol", "Apple Symbols", system-ui, sans-serif;
+}
+
+.can-brand {
+  font: 700 7px "Josefin Sans", system-ui, sans-serif;
+  letter-spacing: 1.5px;
+  fill: #ffffff;
+  stroke-width: 1.3px;
+  paint-order: stroke;
+}
+
+.can-flavour {
+  font: 600 5.4px "Oswald", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: 0.7px;
+  fill: #ffffff;
+  stroke-width: 1.1px;
+  paint-order: stroke;
+}
+
+.drop {
+  fill: rgba(255, 255, 255, 0.28);
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 0.3;
+}
+
+[data-theme="chiller"] .drop {
+  fill: rgba(255, 255, 255, 0.42);
+}
