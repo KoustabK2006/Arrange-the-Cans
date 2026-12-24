@@ -123,3 +123,51 @@
   text-shadow: 0 1px 0 var(--plaque-shine);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
+
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--screw);
+}
+
+.plaque::before { left: 5px; }
+.plaque::after  { right: 5px; }
+
+.shelf {
+  --slot-w: min(4.25rem, calc((100vw - var(--overhead)) / var(--per-row, 6) - var(--gap)));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shelf.menu-shelf {
+  --slot-w: min(3rem, calc((100vw - 9rem) / 5 - var(--gap)));
+}
+
+.shelf-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  padding: 0.75rem 0.6rem 30px;
+}
+
+.shelf-row::before {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  bottom: 20px;
+  height: 17px;
+  clip-path: polygon(2.5% 0, 97.5% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(179deg, transparent 0 3px, var(--plank-grain) 3px 4px, transparent 4px 7px),
+    var(--plank-top);
+}
