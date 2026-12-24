@@ -421,3 +421,43 @@
   animation: idle 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i) * -0.6s);
 }
+
+.can.correct .can-body {
+  animation: correct-glow 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+.player-shelf.won .can {
+  animation: cheer 0.6s ease-in-out 2;
+  animation-delay: calc(var(--i) * 70ms + 0.3s);
+}
+
+.can.wrong .can-body {
+  filter: grayscale(0.7) brightness(0.55);
+}
+
+@keyframes bob {
+  from { transform: translateY(-9px) scale(1.06); }
+  to   { transform: translateY(-14px) scale(1.06); }
+}
+
+@keyframes land {
+  0%   { transform: scale(1.05, 0.93); }
+  55%  { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
+
+@keyframes idle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+@keyframes cheer {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-14px); }
+}
+
+@keyframes correct-glow {
+  from { filter: drop-shadow(0 0 6px var(--can)); }
+  to   { filter: drop-shadow(0 0 18px var(--can)) brightness(1.08); }
+}
