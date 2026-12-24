@@ -334,3 +334,45 @@
 [data-theme="chiller"] .drop {
   fill: rgba(255, 255, 255, 0.42);
 }
+
+.sheen {
+  transform: translateX(-60px) skewX(-18deg);
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .player-shelf .can:hover .can-body,
+  .menu-shelf .can:hover .can-body {
+    transform: translateY(-7px);
+    filter: drop-shadow(0 0 13px color-mix(in srgb, var(--can) 70%, transparent));
+  }
+
+  .player-shelf .can:hover .sheen,
+  .menu-shelf .can:hover .sheen {
+    opacity: 1;
+    transform: translateX(70px) skewX(-18deg);
+    transition: transform 0.75s ease, opacity 0.2s ease;
+  }
+
+  .player-shelf .can:hover::before,
+  .menu-shelf .can:hover::before {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+}
+
+.player-shelf .can.selected .can-body {
+  filter:
+    drop-shadow(0 12px 8px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 16px var(--can));
+  animation: bob 0.9s ease-in-out infinite alternate;
+}
+
+.player-shelf .can.selected::before {
+  transform: scale(0.65);
+  opacity: 0.4;
+}
+
+.player-shelf .can.selected::after {
+  opacity: 1;
+}
