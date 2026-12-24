@@ -107,3 +107,40 @@ function flipToArrangement(shelf, arrangement) {
 function motionMs(ms) {
   return document.documentElement.classList.contains("reduce-motion") ? 1 : ms;
 }
+
+let toastTimer = null;
+function toast(text) {
+  const el = $("toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function launchConfetti(colours) {
+  if (document.documentElement.classList.contains("reduce-motion")) return;
+
+  const canvas = $("confetti");
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  canvas.hidden = false;
+
+  const palette = colours.concat("#ffd75e", "#ffffff");
+  const bits = Array.from({ length: 200 }, (_, i) => ({
+    x: i % 2 ? w * 0.15 : w * 0.85,
+    y: h * 0.75,
+    vx: (i % 2 ? 1 : -1) * (4 + Math.random() * 9),
+    vy: -Math.random() * 15 - 8,
+    size: 6 + Math.random() * 7,
+    rot: Math.random() * Math.PI,
+    spin: (Math.random() - 0.5) * 0.35,
+    colour: palette[Math.floor(Math.random() * palette.length)]
+  }));
+
+  const DURATION = 3200;
+  const start = performance.now();
