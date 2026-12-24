@@ -144,3 +144,26 @@ function launchConfetti(colours) {
 
   const DURATION = 3200;
   const start = performance.now();
+  function frame(now) {
+    const t = now - start;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = Math.min(1, Math.max(0, 1.4 - t / DURATION));
+    for (const b of bits) {
+      b.vy += 0.32;
+      b.vx *= 0.985;
+      b.x += b.vx;
+      b.y += b.vy;
+      b.rot += b.spin;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rot);
+      ctx.scale(1, Math.cos(b.rot * 2));
+      ctx.fillStyle = b.colour;
+      ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
+      ctx.restore();
+    }
+    if (t < DURATION) requestAnimationFrame(frame);
+    else canvas.hidden = true;
+  }
+  requestAnimationFrame(frame);
+}
