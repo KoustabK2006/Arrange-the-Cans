@@ -93,3 +93,39 @@ function showGame() {
   updateStatus();
   canIn(G.playerShelf, 0).focus({ preventScroll: true });
 }
+
+function leaveGame() {
+  Drag.cancel();
+  pauseClock();
+  clearTimeout(resultTimer);
+  game.isOver = true;
+  showScreen("menu");
+}
+
+function elapsedMs() {
+  return game.elapsed + (game.clockStart ? Date.now() - game.clockStart : 0);
+}
+
+function startClock() {
+  if (!game.clockStart && !game.isOver) game.clockStart = Date.now();
+}
+
+function pauseClock() {
+  if (game.clockStart) {
+    game.elapsed += Date.now() - game.clockStart;
+    game.clockStart = null;
+  }
+}
+
+setInterval(() => {
+  if (!game.isOver && game.clockStart) G.time.textContent = formatTime(elapsedMs());
+}, 500);
+
+document.addEventListener("visibilitychange", () => {
+  if (game.isOver) return;
+  if (document.hidden) {
+    pauseClock();
+  } else if (!$("game-screen").hidden) {
+    startClock();
+  }
+});
