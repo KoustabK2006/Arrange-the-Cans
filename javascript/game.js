@@ -284,3 +284,46 @@ const RESULT_TITLES = {
   "D": "Phew, just made it!",
   "F": "Out of checks!"
 };
+
+function finishGame(won) {
+  Drag.cancel();
+  game.isOver = true;
+  pauseClock();
+  setSelected(null);
+  G.playerShelf.classList.add("locked");
+  G.playerShelf.classList.toggle("won", won);
+
+  game.player.forEach((id, i) => {
+    canIn(G.playerShelf, i).classList.add(id === game.secret[i] ? "correct" : "wrong");
+  });
+
+  game.secret.forEach((id, i) => {
+    const can = makeCan(game.colours[id], false);
+    can.style.setProperty("--i", i);
+    wellAt(G.hiddenShelf, i).prepend(can);
+  });
+  requestAnimationFrame(() => G.hiddenShelf.classList.add("revealed"));
+  Sound.boxes();
+  G.message.textContent = won ? "Every can is in place!" : "Here is the hidden order.";
+
+  const timeMs = elapsedMs();
+  const grade = gradeFor(game.checksUsed, game.limit, won);
+  const scores = game.history.map((h) => h.correct);
+  game.lastResult = {
+    label: game.label, cans: game.cans, unlimited: game.unlimited,
+    limit: game.limit, grade, checks: game.checksUsed, timeMs, won, scores
+  };
+
+  resultTimer = setTimeout(() => {
+    if (won) {
+      Sound.win();
+      Haptics.buzz([20, 60, 20, 60, 40]);
+      launchConfetti(game.colours.map((c) => CAN_COLOURS[c].hex));
+    } else {
+      Sound.lose();
+      Haptics.buzz(120);
+    }
+    showResult(won, grade, timeMs);
+  }, motionMs(650 + game.cans * 90));
+  updateStatus();
+}
