@@ -212,3 +212,48 @@ function restoreCheck(index) {
   afterMove();
   toast(`Shelf set back to check #${index + 1}`);
 }
+
+function onCanClick(event) {
+  const can = event.target.closest(".can");
+  if (!can || game.isOver) return;
+  if (input.suppressClick) {
+    input.suppressClick = false;
+    return;
+  }
+  const i = slotOf(can);
+  if (game.selected === null) {
+    setSelected(i);
+    Sound.pick();
+    Haptics.buzz(8);
+  } else if (game.selected === i) {
+    setSelected(null);
+  } else {
+    const from = game.selected;
+    setSelected(null);
+    swapSlots(from, i, false);
+  }
+}
+
+function checkShelf() {
+  const key = game.player.join(",");
+  if (game.isOver || key === game.lastChecked) return;
+
+  game.lastChecked = key;
+  game.checksUsed++;
+  const correct = countCorrect(game.player, game.secret);
+  game.history.push({ arrangement: game.player.slice(), correct });
+  Sound.check();
+  Haptics.buzz([8, 40, 8]);
+
+  G.led.textContent = `${correct}/${game.cans}`;
+  G.led.classList.toggle("good", correct === game.cans);
+  G.led.classList.remove("flash");
+  void G.led.offsetWidth;
+  G.led.classList.add("flash");
+  G.message.textContent = describeScore(correct);
+  renderLog(true);
+
+  if (correct === game.cans) finishGame(true);
+  else if (!game.unlimited && game.checksUsed >= game.limit) finishGame(false);
+  updateStatus();
+}
