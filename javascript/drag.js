@@ -124,3 +124,23 @@ const Drag = (() => {
       springBack(can, from);
     }
   }
+
+  function cancel() {
+    if (!d) return;
+    const { can, from, active, raf } = d;
+    d = null;
+    cancelAnimationFrame(raf);
+    showDropTarget(null);
+    if (active) springBack(can, from);
+  }
+
+  function attach(shelf) {
+    shelf.addEventListener("pointerdown", onDown);
+    shelf.addEventListener("pointermove", onMove);
+    shelf.addEventListener("pointerup", onEnd);
+    shelf.addEventListener("pointercancel", onEnd);
+    shelf.addEventListener("lostpointercapture", onEnd);
+  }
+
+  return { attach, cancel };
+})();
