@@ -327,3 +327,49 @@ function finishGame(won) {
   }, motionMs(650 + game.cans * 90));
   updateStatus();
 }
+
+function showResult(won, grade, timeMs) {
+  G.controls.hidden = true;
+  G.resultTitle.textContent = RESULT_TITLES[grade];
+  G.resultGrade.textContent = grade;
+  G.resultGrade.dataset.grade = grade;
+  G.rChecks.textContent = game.unlimited ? game.checksUsed : `${game.checksUsed} / ${game.limit}`;
+  G.rMoves.textContent = game.moves;
+  G.rTime.textContent = formatTime(timeMs);
+
+  G.result.hidden = false;
+  G.playAgainBtn.focus({ preventScroll: true });
+  G.result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function onShelfKey(event) {
+  const can = event.target.closest(".can");
+  if (!can || game.isOver) return;
+  const i = slotOf(can);
+  const rows = splitRows(game.cans);
+  const top = rows[0];
+  let j = null;
+
+  if (event.key === "ArrowLeft") j = i - 1;
+  else if (event.key === "ArrowRight") j = i + 1;
+  else if (event.key === "ArrowDown" && rows.length > 1 && i < top) j = top + i;
+  else if (event.key === "ArrowUp" && rows.length > 1 && i >= top) j = Math.min(i - top, top - 1);
+
+  if (j === null || j < 0 || j >= game.cans) return;
+  event.preventDefault();
+  canIn(G.playerShelf, j).focus();
+}
+
+function onGlobalKey(event) {
+  if ($("game-screen").hidden || game.isOver || document.querySelector("dialog[open]")) return;
+  if (event.target.matches("input, textarea")) return;
+  const key = event.key.toLowerCase();
+  if (key === "c" && !event.ctrlKey && !event.metaKey) {
+    checkShelf();
+  } else if (key === "u" || (key === "z" && (event.ctrlKey || event.metaKey))) {
+    event.preventDefault();
+    undoMove();
+  } else if (key === "escape") {
+    setSelected(null);
+  }
+}
