@@ -164,3 +164,51 @@ function afterMove() {
   refreshLabels();
   updateStatus();
 }
+function swapSlots(i, j, fromDrag) {
+  const shelf = G.playerShelf;
+  const a = canIn(shelf, i);
+  const b = canIn(shelf, j);
+  const first = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+
+  for (const can of [a, b]) {
+    can.style.transform = "";
+    can.style.removeProperty("--tilt");
+    can.classList.remove("dragging");
+  }
+  slotEl(shelf, i).classList.remove("lifting", "vacant");
+
+  wellAt(shelf, j).appendChild(a);
+  wellAt(shelf, i).appendChild(b);
+  game.undo.push(game.player.slice());
+  [game.player[i], game.player[j]] = [game.player[j], game.player[i]];
+  game.moves++;
+
+  animateFrom(a, first[0], fromDrag ? -6 : -34, () => {
+    Sound.clink();
+    Haptics.buzz(12);
+  });
+  animateFrom(b, first[1], -22);
+  afterMove();
+}
+
+function undoMove() {
+  if (game.isOver || game.undo.length === 0) return;
+  setSelected(null);
+  game.player = game.undo.pop();
+  game.moves = Math.max(0, game.moves - 1);
+  Sound.undo();
+  flipToArrangement(G.playerShelf, game.player);
+  afterMove();
+}
+
+function restoreCheck(index) {
+  const entry = game.history[index];
+  if (game.isOver || !entry || entry.arrangement.join(",") === game.player.join(",")) return;
+  setSelected(null);
+  game.undo.push(game.player.slice());
+  game.player = entry.arrangement.slice();
+  game.moves++;
+  flipToArrangement(G.playerShelf, game.player);
+  afterMove();
+  toast(`Shelf set back to check #${index + 1}`);
+}
