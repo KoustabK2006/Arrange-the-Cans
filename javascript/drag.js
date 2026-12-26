@@ -44,3 +44,46 @@ const Drag = (() => {
     };
     can.setPointerCapture(event.pointerId);
   }
+
+  function onMove(event) {
+    if (!d || event.pointerId !== d.pointerId) return;
+    d.tx = event.clientX - d.startX;
+    d.ty = event.clientY - d.startY;
+
+    if (!d.active) {
+      if (Math.hypot(d.tx, d.ty) < START_PX) return;
+      d.active = true;
+      setSelected(null);
+      d.can.classList.add("dragging");
+      slotEl(G.playerShelf, d.from).classList.add("lifting", "vacant");
+      Sound.pick();
+      Haptics.buzz(8);
+      d.raf = requestAnimationFrame(step);
+    }
+
+    const under = slotUnder(event.clientX, event.clientY);
+    const target = under === d.from ? null : under;
+    if (target !== d.target) {
+      d.target = target;
+      showDropTarget(target);
+      if (target !== null) Haptics.buzz(4);
+    }
+  }
+
+  function step() {
+    if (!d || !d.active) return;
+    if (document.documentElement.classList.contains("reduce-motion")) {
+      d.x = d.tx;
+      d.y = d.ty;
+      d.vx = 0;
+    } else {
+      d.vx = (d.vx + (d.tx - d.x) * STIFFNESS) * DAMPING;
+      d.vy = (d.vy + (d.ty - d.y) * STIFFNESS) * DAMPING;
+      d.x += d.vx;
+      d.y += d.vy;
+    }
+    const tilt = Math.max(-20, Math.min(20, d.vx * 1.5));
+    d.can.style.transform = `translate(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px)`;
+    d.can.style.setProperty("--tilt", `${tilt.toFixed(1)}deg`);
+    d.raf = requestAnimationFrame(step);
+  }
