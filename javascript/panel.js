@@ -38,3 +38,43 @@ function openHelp() {
   }
   dialog.showModal();
 }
+
+function applySettings() {
+  const root = document.documentElement;
+  root.dataset.theme = Settings.get("theme");
+  const reduce = Settings.get("motion") === "reduced" ||
+    (Settings.get("motion") === "auto" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  root.classList.toggle("reduce-motion", reduce);
+  root.classList.toggle("show-hints", Settings.get("hints"));
+  document.querySelector('meta[name="theme-color"]').content =
+    Settings.get("theme") === "chiller" ? "#081018" : "#0e0b09";
+  updateSoundButton();
+}
+
+function renderSettings() {
+  $("set-sound").checked = Settings.get("sound");
+  $("set-haptics").checked = Settings.get("haptics");
+  $("set-hints").checked = Settings.get("hints");
+  $("haptics-row").hidden = !Haptics.supported;
+  for (const group of document.querySelectorAll("#settings-dialog .segmented")) {
+    const value = Settings.get(group.dataset.setting);
+    for (const btn of group.querySelectorAll("button")) {
+      const on = btn.dataset.value === value;
+      btn.classList.toggle("selected", on);
+      btn.setAttribute("aria-pressed", String(on));
+    }
+  }
+}
+
+function openSettings() {
+  renderSettings();
+  $("settings-dialog").showModal();
+}
+
+function updateSoundButton() {
+  const on = Settings.get("sound");
+  const btn = $("sound-btn");
+  btn.setAttribute("aria-pressed", String(on));
+  btn.setAttribute("aria-label", on ? "Sound on" : "Sound off");
+  btn.innerHTML = icon(on ? "volume" : "volumeOff");
+}
