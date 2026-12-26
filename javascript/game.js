@@ -257,3 +257,30 @@ function checkShelf() {
   else if (!game.unlimited && game.checksUsed >= game.limit) finishGame(false);
   updateStatus();
 }
+
+function renderLog(fresh) {
+  const n = game.history.length;
+  G.log.hidden = n === 0;
+  G.logCount.textContent = n;
+  G.logList.innerHTML = game.history
+    .map((entry, i) => `
+      <li class="log-item${fresh && i === n - 1 ? " fresh" : ""}">
+        <span class="log-num">#${i + 1}</span>
+        <span class="chips">${entry.arrangement.map((id) => canChip(game.colours[id])).join("")}</span>
+        <span class="log-score">${entry.correct}/${game.cans}</span>
+        <button type="button" class="log-restore" data-index="${i}"
+          aria-label="Set the shelf back to check ${i + 1}" title="Set the shelf back to this">${icon("restore")}</button>
+      </li>`)
+    .reverse()
+    .join("");
+}
+
+const RESULT_TITLES = {
+  "A++": "Flawless!",
+  "A+": "Brilliant sorting!",
+  "A": "Great job!",
+  "B": "Nicely done!",
+  "C": "Got there!",
+  "D": "Phew, just made it!",
+  "F": "Out of checks!"
+};
