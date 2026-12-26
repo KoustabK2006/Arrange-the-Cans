@@ -129,3 +129,38 @@ document.addEventListener("visibilitychange", () => {
     startClock();
   }
 });
+
+function updateStatus() {
+  G.info.textContent = `${game.label} · ${game.cans} cans`;
+  const left = game.limit - game.checksUsed;
+  G.checks.textContent = game.unlimited ? `${game.checksUsed} · ∞` : `${left} left`;
+  G.checks.classList.toggle("low", !game.unlimited && left <= 3 && !game.isOver);
+  G.moves.textContent = game.moves;
+  G.time.textContent = formatTime(elapsedMs());
+  G.checkBtn.disabled = game.isOver || game.player.join(",") === game.lastChecked;
+  G.undoBtn.disabled = game.isOver || game.undo.length === 0;
+}
+
+function refreshLabels() {
+  game.player.forEach((id, i) => {
+    const name = CAN_COLOURS[game.colours[id]].name;
+    canIn(G.playerShelf, i).setAttribute("aria-label", `${name} can, slot ${i + 1}`);
+  });
+}
+
+function describeScore(correct) {
+  if (correct === 0) return "No cans are in the right spot.";
+  return `${correct} of ${game.cans} cans ${correct === 1 ? "is" : "are"} in the right spot.`;
+}
+
+function setSelected(i) {
+  const current = G.playerShelf.querySelector(".can.selected");
+  if (current) current.classList.remove("selected");
+  game.selected = i;
+  if (i !== null) canIn(G.playerShelf, i).classList.add("selected");
+}
+
+function afterMove() {
+  refreshLabels();
+  updateStatus();
+}
