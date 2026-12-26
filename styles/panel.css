@@ -83,3 +83,46 @@
   background: rgba(255, 255, 255, 0.03);
   overflow: hidden;
 }
+.log summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.log summary::-webkit-details-marker {
+  display: none;
+}
+
+.log summary::after {
+  content: "▾";
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.log[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.log-count {
+  margin-left: auto;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-family: var(--font-led);
+  letter-spacing: 0;
+}
+
+.log-note {
+  margin: 0 0.95rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
