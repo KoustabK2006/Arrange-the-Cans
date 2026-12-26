@@ -126,3 +126,45 @@
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.6rem 0.6rem;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.6rem;
+}
+
+.log-item:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.log-item.fresh {
+  animation: log-in 0.5s ease;
+}
+
+@keyframes log-in {
+  from { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+}
+
+.log-num {
+  width: 2rem;
+  font-family: var(--font-led);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  flex: 1;
+}
