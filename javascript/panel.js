@@ -78,3 +78,50 @@ function updateSoundButton() {
   btn.setAttribute("aria-label", on ? "Sound on" : "Sound off");
   btn.innerHTML = icon(on ? "volume" : "volumeOff");
 }
+
+async function shareResult(result) {
+  const text = shareText(result);
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  toast("Result copied: paste it anywhere");
+}
+
+function initPanels() {
+  for (const dialog of document.querySelectorAll("dialog")) closeOnBackdrop(dialog);
+
+  $("set-sound").addEventListener("change", (e) => Settings.set("sound", e.target.checked));
+  $("set-haptics").addEventListener("change", (e) => {
+    Settings.set("haptics", e.target.checked);
+    Haptics.buzz(20);
+  });
+  $("set-hints").addEventListener("change", (e) => Settings.set("hints", e.target.checked));
+
+  for (const group of document.querySelectorAll("#settings-dialog .segmented")) {
+    group.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-value]");
+      if (!btn) return;
+      Settings.set(group.dataset.setting, btn.dataset.value);
+      renderSettings();
+    });
+  }
+
+  document.addEventListener("settingschange", applySettings);
+}
