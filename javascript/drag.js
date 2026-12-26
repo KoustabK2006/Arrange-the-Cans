@@ -87,3 +87,40 @@ const Drag = (() => {
     d.can.style.setProperty("--tilt", `${tilt.toFixed(1)}deg`);
     d.raf = requestAnimationFrame(step);
   }
+
+  function springBack(can, from) {
+    const slot = slotEl(G.playerShelf, from);
+    const fromTransform = can.style.transform || "none";
+    can.style.transform = "";
+    can.style.removeProperty("--tilt");
+    can.classList.remove("dragging");
+    slot.classList.remove("vacant");
+    const anim = can.animate(
+      [{ transform: fromTransform }, { transform: "none" }],
+      { duration: motionMs(320), easing: "cubic-bezier(0.3, 1.45, 0.5, 1)" }
+    );
+    anim.onfinish = () => {
+      slot.classList.remove("lifting");
+      landBounce(can);
+      Sound.clink();
+    };
+  }
+
+  function onEnd(event) {
+    if (!d || event.pointerId !== d.pointerId) return;
+    const { can, from, target, active, raf } = d;
+    d = null;
+    cancelAnimationFrame(raf);
+    showDropTarget(null);
+    if (!active) return;
+
+    input.suppressClick = true;
+    setTimeout(() => { input.suppressClick = false; }, 0);
+
+    if (event.type === "pointerup" && target !== null && !game.isOver) {
+      swapSlots(from, target, true);
+      Haptics.buzz(12);
+    } else {
+      springBack(can, from);
+    }
+  }
