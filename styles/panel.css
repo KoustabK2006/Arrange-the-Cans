@@ -168,3 +168,45 @@
   gap: 2px;
   flex: 1;
 }
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.45rem;
+  border-radius: 0.3rem 0.3rem 0.22rem 0.22rem;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--can) 70%, black), var(--can) 35%, var(--can) 65%, color-mix(in srgb, var(--can) 70%, black));
+  color: #ffffff;
+  font-size: 0.62rem;
+  line-height: 1;
+  text-shadow: 0 0 2px var(--deep), 0 0 2px var(--deep);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.log-score {
+  font-family: var(--font-led);
+  font-size: 1rem;
+  color: #ff8a76;
+}
+
+.log-restore {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.log-restore:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.game-screen:has(.player-shelf.locked) .log-restore {
+  visibility: hidden;
+}
