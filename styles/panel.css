@@ -306,3 +306,48 @@
   border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
   background: linear-gradient(#1c140e, #120c08);
 }
+
+[data-theme="chiller"] .demo-shelf {
+  border-bottom-color: #a9b4bd;
+  background: linear-gradient(#0f1c25, #081118);
+}
+
+.demo-well {
+  position: relative;
+  width: 1.75rem;
+  aspect-ratio: 64 / 120;
+}
+
+.swap-demo .demo-well:nth-child(1) .can { animation: demo-swap-a 3s ease-in-out infinite; }
+.swap-demo .demo-well:nth-child(2) .can { animation: demo-swap-b 3s ease-in-out infinite; }
+
+@keyframes demo-swap-a {
+  0%, 25%   { transform: none; }
+  40%       { transform: translate(1rem, -0.9rem) rotate(8deg); }
+  55%, 75%  { transform: translateX(2rem); }
+  90%, 100% { transform: none; }
+}
+
+@keyframes demo-swap-b {
+  0%, 30%   { transform: none; }
+  45%       { transform: translate(-1rem, -0.4rem); }
+  55%, 75%  { transform: translateX(-2rem); }
+  90%, 100% { transform: none; }
+}
+
+.demo-led {
+  justify-self: center;
+}
+
+.help-text {
+  font-size: 0.92rem;
+}
+
+.grade-scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
