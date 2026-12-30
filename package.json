@@ -1,0 +1,16 @@
+{
+  "name": "arrange-the-cans",
+  "version": "1.0.0",
+  "description": "A logic puzzle: match the hidden order of the cans.",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 8765",
+    "test": "node --test tests/logic.test.js",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "author": "Koustab Koley",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
