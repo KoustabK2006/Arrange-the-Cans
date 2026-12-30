@@ -27,3 +27,38 @@ G.logList.addEventListener("click", (event) => {
 });
 
 $("sound-btn").addEventListener("click", () => Settings.set("sound", !Settings.get("sound")));
+
+$("back-btn").addEventListener("click", async () => {
+  if (game.isOver) {
+    showScreen("menu");
+    return;
+  }
+  pauseClock();
+  const leave = await askConfirm({
+    title: "Leave this game?",
+    text: "Your progress in this game will be lost.",
+    ok: "Leave",
+    cancel: "Keep playing"
+  });
+  if (leave) leaveGame();
+  else startClock();
+});
+
+$("menu-btn").addEventListener("click", () => showScreen("menu"));
+$("play-again-btn").addEventListener("click", startFreePlay);
+$("share-btn").addEventListener("click", () => {
+  if (game.lastResult) shareResult(game.lastResult);
+});
+
+$("help-btn").addEventListener("click", openHelp);
+$("settings-btn").addEventListener("click", openSettings);
+
+if (location.protocol.startsWith("http")) {
+  const manifest = document.createElement("link");
+  manifest.rel = "manifest";
+  manifest.href = "manifest.webmanifest";
+  document.head.appendChild(manifest);
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+}
