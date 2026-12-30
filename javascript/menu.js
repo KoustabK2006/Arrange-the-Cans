@@ -33,3 +33,52 @@ function buildMenuShelf() {
       .join("");
   }
 }
+
+function selectMode(mode) {
+  selectedMode = mode;
+  for (const btn of M.modeOptions.querySelectorAll(".mode-btn")) {
+    const on = btn.dataset.mode === mode;
+    btn.classList.toggle("selected", on);
+    btn.setAttribute("aria-pressed", String(on));
+  }
+  const isCustom = mode === "custom";
+  M.customPanel.classList.toggle("open", isCustom);
+  M.customPanel.inert = !isCustom;
+}
+
+function updateCustomInfo() {
+  const cans = Number(M.cansRange.value);
+  const fill = ((cans - MIN_CANS) / (MAX_CANS - MIN_CANS)) * 100;
+  M.cansRange.style.setProperty("--fill", `${fill}%`);
+  M.cansValue.textContent = cans;
+  M.customChecks.textContent = M.unlimitedToggle.checked
+    ? "Unlimited checks: no grade below D"
+    : `You'll get ${checkLimit(cans)} checks`;
+}
+
+function startFreePlay() {
+  if (selectedMode === "custom") {
+    newGame({
+      mode: "custom",
+      label: "Custom",
+      cans: Number(M.cansRange.value),
+      unlimited: M.unlimitedToggle.checked
+    });
+  } else {
+    const m = MODES[selectedMode];
+    newGame({ mode: m.key, label: m.label, cans: m.cans, unlimited: m.unlimited });
+  }
+}
+
+function initMenu() {
+  buildMenuShelf();
+  M.modeOptions.addEventListener("click", (event) => {
+    const btn = event.target.closest(".mode-btn");
+    if (btn) selectMode(btn.dataset.mode);
+  });
+  M.cansRange.addEventListener("input", updateCustomInfo);
+  M.unlimitedToggle.addEventListener("change", updateCustomInfo);
+  $("start-btn").addEventListener("click", startFreePlay);
+  selectMode(selectedMode);
+  updateCustomInfo();
+}
