@@ -351,3 +351,49 @@
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+
+.grade-scale li {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.grade-scale b {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  margin-right: 0.25rem;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.help-list strong,
+.help-steps strong {
+  color: var(--text);
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting:last-child {
+  border-bottom: none;
+}
+
+.setting-name {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
