@@ -112,3 +112,48 @@ async function solve(page, tap) {
   ok("no can starts correct", s.player.every((id, i) => id !== s.secret[i]));
   ok("secret is not in the page", (await page.$$("#hidden-shelf .can")).length === 0);
   ok("first can has keyboard focus", await page.evaluate(() => document.activeElement.matches('#player-shelf .slot[data-slot="0"] .can')));
+
+  let before = s.player.slice();
+  await page.mouse.move(0, 0);
+  const a = await canCenter(page, 1);
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(a.x + 40, a.y + 60, { steps: 6 });
+  await wait(120);
+  ok("drag lifts the can and marks its spot", await page.evaluate(() =>
+    !!document.querySelector("#player-shelf .can.dragging") && !!document.querySelector("#player-shelf .slot.vacant")));
+  await page.screenshot({ path: path.join(SHOTS, "04-dragging.png") });
+  await page.mouse.move(a.x, a.y, { steps: 6 });
+  await wait(250);
+  await page.mouse.up();
+  await wait(400);
+  ok("letting go on its own spot changes nothing", (await st(page)).moves === 0);
+  await wait(500);
+  await mouseDrag(page, 1, 6);
+  s = await st(page);
+  ok("mouse drag swaps across rows", s.player[1] === before[6] && s.player[6] === before[1], JSON.stringify(s.player));
+  ok("page order matches game state", JSON.stringify(await domOrder(page)) === JSON.stringify(s.player));
+  ok("drag counted one move", s.moves === 1);
+
+  before = s.player.slice();
+  const c0 = await canCenter(page, 0);
+  await page.mouse.move(c0.x, c0.y);
+  await page.mouse.down();
+  await page.mouse.move(c0.x - 400, c0.y - 300, { steps: 10 });
+  await wait(200);
+  await page.mouse.up();
+  await wait(600);
+  s = await st(page);
+  ok("drop outside springs back", JSON.stringify(s.player) === JSON.stringify(before) && s.moves === 1);
+  ok("no stray drag styles left", await page.evaluate(() => !document.querySelector(".can.dragging, .slot.vacant, .slot.lifting, .slot.drop-target")));
+
+  before = s.player.slice();
+  await tapSwap(page, 2, 3, false);
+  s = await st(page);
+  ok("click + click swaps", s.player[2] === before[3] && s.player[3] === before[2] && s.moves === 2);
+
+  await page.click("#undo-btn");
+  await wait(500);
+  s = await st(page);
+  ok("undo restores the previous order", JSON.stringify(s.player) === JSON.stringify(before));
+  ok("page matches after undo", JSON.stringify(await domOrder(page)) === JSON.stringify(s.player));
