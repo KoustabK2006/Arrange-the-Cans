@@ -193,3 +193,39 @@ async function solve(page, tap) {
   await wait(600);
   ok("log restore puts the shelf back", JSON.stringify((await st(page)).player) === JSON.stringify(firstArrangement));
   ok("page matches after restore", JSON.stringify(await domOrder(page)) === JSON.stringify(firstArrangement));
+
+  await page.click("#back-btn");
+  await wait(300);
+  ok("menu asks to confirm", await page.$eval("#confirm-dialog", (d) => d.open));
+  await page.screenshot({ path: path.join(SHOTS, "06-confirm.png") });
+  await page.click("#confirm-cancel");
+  await wait(300);
+  ok("keep playing stays in the game", !(await page.$eval("#game-screen", (e) => e.hidden)));
+  await page.click("#back-btn");
+  await wait(300);
+  await page.click("#confirm-ok");
+  await wait(400);
+  ok("leave returns to the menu", !(await page.$eval("#start-panel", (e) => e.hidden)));
+  await page.click('.mode-btn[data-mode="hard"]');
+  await page.click("#start-btn");
+  await wait(500);
+
+  await solve(page, false);
+  await wait(2200);
+  s = await st(page);
+  ok("solving wins the game", s.isOver && !(await page.$eval("#result-panel", (e) => e.hidden)));
+  ok("hidden shelf revealed", (await page.$$("#hidden-shelf .can")).length === 8);
+  const grade = await page.$eval("#result-grade", (e) => e.textContent);
+  ok("grade shown", /^(A\+\+|A\+|A|B|C|D)$/.test(grade), grade);
+  await page.screenshot({ path: path.join(SHOTS, "08-win.png"), fullPage: true });
+
+  ok("result shows Play again", !(await page.$eval("#play-again-btn", (b) => b.hidden)));
+  await page.click("#share-btn");
+  await wait(300);
+  ok("share confirms with a toast", await page.$eval("#toast", (e) => e.classList.contains("show")));
+  await page.click("#play-again-btn");
+  await wait(500);
+  s = await st(page);
+  ok("play again starts a new Hard game", !s.isOver && s.cans === 8 && s.checks === 0);
+  await page.evaluate(() => leaveGame());
+  await wait(300);
