@@ -157,3 +157,39 @@ async function solve(page, tap) {
   s = await st(page);
   ok("undo restores the previous order", JSON.stringify(s.player) === JSON.stringify(before));
   ok("page matches after undo", JSON.stringify(await domOrder(page)) === JSON.stringify(s.player));
+
+  await page.click("#check-btn");
+  await wait(300);
+  s = await st(page);
+  const correct = s.player.filter((id, i) => id === s.secret[i]).length;
+  ok("check counts correctly", (await page.$eval("#score-led", (e) => e.textContent)) === `${correct}/8`);
+  ok("check is disabled until something moves", await page.$eval("#check-btn", (b) => b.disabled));
+  ok("checks left = 29", (await page.$eval("#checks-info", (e) => e.textContent)) === "29 left");
+
+  await page.focus('#player-shelf .slot[data-slot="0"] .can');
+  before = (await st(page)).player;
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await wait(500);
+  s = await st(page);
+  ok("keyboard swap (slot 2 ↔ 6)", s.player[1] === before[5] && s.player[5] === before[1], JSON.stringify([before, s.player]));
+  await page.keyboard.press("c");
+  await wait(300);
+  ok("C key checks", (await st(page)).checks === 2);
+  await page.keyboard.press("u");
+  await wait(500);
+  ok("U key undoes", JSON.stringify((await st(page)).player) === JSON.stringify(before));
+
+  await page.click("#log summary");
+  await wait(200);
+  ok("log lists 2 checks", (await page.$$("#log-list .log-item")).length === 2);
+  await page.screenshot({ path: path.join(SHOTS, "05-game-log.png"), fullPage: true });
+  const firstArrangement = await page.evaluate(() => game.history[0].arrangement.slice());
+  await page.click('.log-restore[data-index="1"]');
+  await wait(500);
+  await page.click('.log-restore[data-index="0"]');
+  await wait(600);
+  ok("log restore puts the shelf back", JSON.stringify((await st(page)).player) === JSON.stringify(firstArrangement));
+  ok("page matches after restore", JSON.stringify(await domOrder(page)) === JSON.stringify(firstArrangement));
