@@ -81,3 +81,34 @@ async function solve(page, tap) {
   await watch(page, "desktop");
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(URL, { waitUntil: "networkidle0" });
+
+  ok("chiller is the default theme", await page.evaluate(() => document.documentElement.dataset.theme === "chiller"));
+  await page.click("#help-btn");
+  await wait(400);
+  ok("How to play opens", await page.$eval("#help-dialog", (d) => d.open));
+  await page.screenshot({ path: path.join(SHOTS, "01-help.png") });
+  await page.click("#help-dialog .dialog-actions .primary-btn");
+  await wait(300);
+  ok("help closes", !(await page.$eval("#help-dialog", (d) => d.open)));
+  ok("nothing is stored in the browser", await page.evaluate(() => localStorage.length === 0));
+
+  ok("menu shelf has 5 cans", (await page.$$("#menu-shelf .can")).length === 5);
+  ok("no daily puzzle on the menu", !(await page.$("#daily-card")));
+  await page.screenshot({ path: path.join(SHOTS, "02-menu.png") });
+
+  await page.click('.mode-btn[data-mode="custom"]');
+  await wait(450);
+  await page.$eval("#cans-range", (r) => { r.value = 9; r.dispatchEvent(new Event("input")); });
+  ok("custom shows 35 checks for 9 cans", (await page.$eval("#custom-checks", (e) => e.textContent)).includes("35"));
+  await page.screenshot({ path: path.join(SHOTS, "03-custom.png") });
+
+  await page.click('.mode-btn[data-mode="hard"]');
+  await wait(450);
+  await page.click("#start-btn");
+  await wait(500);
+  let s = await st(page);
+  ok("hard = 8 cans", s.cans === 8);
+  ok("rows split 4 + 4", JSON.stringify(await page.$$eval("#player-shelf .shelf-row", (rs) => rs.map((r) => r.children.length))) === "[4,4]");
+  ok("no can starts correct", s.player.every((id, i) => id !== s.secret[i]));
+  ok("secret is not in the page", (await page.$$("#hidden-shelf .can")).length === 0);
+  ok("first can has keyboard focus", await page.evaluate(() => document.activeElement.matches('#player-shelf .slot[data-slot="0"] .can')));
