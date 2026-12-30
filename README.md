@@ -1,0 +1,41 @@
+# 🥫 Arrange the Cans
+
+**A logic puzzle for the browser: match the hidden order of the cans, when Check only tells you *how many* are in the right spot.**
+
+## ✨ Features
+
+- **Realistic cans and cabinets:** SVG cans with metallic shading, a pull tab and 12 label designs, on lit cabinet shelves
+- **Drag or tap:** drag cans with mouse, touch or pen (with spring physics and a tilt), or tap two cans to swap them
+- **Four modes:** Easy (4 cans, unlimited checks), Medium (6 cans, 20 checks), Hard (8 cans, 30 checks) and Custom (3-12 cans). The check limit is always 5N − 10
+- **Grades:** A++ to F, based on how many of your checks you used
+- **Check log:** every arrangement you've checked, with one tap to set your shelf back to it
+- **Undo** and a **timer** that pauses when you switch tabs
+- **Two themes:** Chiller (a cold drinks fridge, the default) and Walnut (warm wood)
+- **Sound and feel:** synthesized clinks and fanfares, vibration on phones, and confetti
+- **Accessible:** full keyboard play, screen-reader labels, a symbol on every can (colour is never the only clue) and a reduced-motion setting
+- **Share:** copy your result, or use the share sheet on phones
+- **Installable:** a manifest and service worker for offline play, with self-hosted fonts
+- **Nothing is saved:** no accounts, no tracking, no local storage
+- **Tested:** 7 unit tests for the rules and 50 browser tests that use real mouse, keyboard and touch input
+
+## 🚀 Getting Started
+
+1. Clone the project:
+   ```bash
+   git clone https://github.com/KoustabK2006/Arrange-the-Cans.git
+   cd Arrange-the-Cans
+   ```
+2. Play straight away by double-clicking `index.html`.
+3. To install it as an app and play offline, serve it over HTTP instead:
+   ```bash
+   python -m http.server 8765
+   ```
+   Then open http://127.0.0.1:8765 and choose **Install** in your browser's menu.
+4. Run the tests (Node.js 18 or newer):
+   ```bash
+   npm test
+   npm install
+   npm run test:e2e
+   ```
+   `npm test` runs the rule tests. `npm install` is needed once for the browser tests, and `npm run test:e2e` needs the server from step 3 running and Microsoft Edge installed.
+
