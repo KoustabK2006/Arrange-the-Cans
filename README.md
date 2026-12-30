@@ -71,3 +71,36 @@ Grades use the share of your checks used: **A++** ≤ 20% · **A+** ≤ 35% · *
 | Sounds | `Sound` in `javascript/sound.js` |
 | Logo size | `--logo-scale` in `styles/base.css` |
 
+## 📁 Project Structure
+
+```
+Arrange-the-Cans/
+├── index.html              # Page, dialogs, shared SVG gradients
+├── manifest.webmanifest    # App install info
+├── sw.js                   # Offline cache (service worker)
+├── javascript/
+│   ├── logic.js            # Pure rules: shuffle, scoring, grades, share text
+│   ├── settings.js         # Settings kept in memory
+│   ├── sound.js            # Synthesized sounds + vibration
+│   ├── cans.js             # Can artwork and label patterns
+│   ├── board.js            # Icons, shelves, swap animations, toast, confetti
+│   ├── game.js             # Game state, check, undo, log, clock, result
+│   ├── drag.js             # Pointer dragging with spring physics
+│   ├── panel.js            # Confirm, how to play, settings, share
+│   ├── menu.js             # Start menu and custom options
+│   └── main.js             # Start-up and wiring
+├── styles/
+│   ├── fonts.css           # Self-hosted fonts
+│   ├── logo-style.css      # Lotus logo
+│   ├── base.css            # Theme tokens, page, buttons, menu
+│   ├── scene.css           # Cabinets, shelves, cans, boxes, HUD
+│   └── panel.css           # Result, log, dialogs, toast
+├── assets/                 # Fonts, icons, preview images
+├── tests/
+│   ├── logic.test.js       # Unit tests (node --test)
+│   └── e2e.js              # Browser tests (puppeteer-core + Edge)
+├── package.json
+├── LICENSE
+└── README.md
+```
+
