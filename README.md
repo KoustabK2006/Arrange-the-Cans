@@ -39,3 +39,35 @@
    ```
    `npm test` runs the rule tests. `npm install` is needed once for the browser tests, and `npm run test:e2e` needs the server from step 3 running and Microsoft Edge installed.
 
+## 🧩 Usage
+
+1. Pick a mode on the menu and press **Start game**.
+2. Swap cans on **your shelf** until you think they match the **hidden order** in the boxes.
+3. Press **Check**. The LED shows how many cans are in the right spot, but not which ones.
+4. Use the check log to compare your guesses, and solve it before you run out of checks.
+
+| Action | Mouse / touch | Keyboard |
+|---|---|---|
+| Swap two cans | Drag one onto the other, or tap both | Arrows to move, `Enter` on both |
+| Check | **Check** button | `C` |
+| Undo | ↶ button | `U` or `Ctrl+Z` |
+| Cancel a selection | Tap the can again | `Esc` |
+| Restore an older arrangement | ↺ in the check log | Tab to it, `Enter` |
+
+Grades use the share of your checks used: **A++** ≤ 20% · **A+** ≤ 35% · **A** ≤ 50% · **B** ≤ 65% · **C** ≤ 80% · **D** ≤ 100% · **F** out of checks.
+
+## 🎨 Customization
+
+| What | Where |
+|---|---|
+| Check limit formula | `checkLimit()` in `javascript/logic.js` |
+| Grade thresholds | `GRADES` in `javascript/logic.js` |
+| Mode sizes (Easy / Medium / Hard) | `MODES` in `javascript/logic.js` |
+| Can flavours, colours, symbols, label patterns | `CAN_COLOURS` and `PATTERNS` in `javascript/cans.js` |
+| Default settings (theme, sound, motion) | `Settings.values` in `javascript/settings.js` |
+| Cabinet themes (wood, LED, glass) | Variables at the top of `styles/scene.css` |
+| Page colours, buttons, fonts | Variables at the top of `styles/base.css` |
+| Drag feel (spring stiffness and damping) | `STIFFNESS` and `DAMPING` in `javascript/drag.js` |
+| Sounds | `Sound` in `javascript/sound.js` |
+| Logo size | `--logo-scale` in `styles/base.css` |
+
