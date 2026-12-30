@@ -275,3 +275,50 @@ async function solve(page, tap) {
   await page.screenshot({ path: path.join(SHOTS, "13-lose.png"), fullPage: true });
 
   ok("service worker registered", await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())));
+
+  const ctx3 = await browser.createBrowserContext();
+  const phone = await ctx3.newPage();
+  await watch(phone, "phone");
+  await phone.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  await phone.goto(URL, { waitUntil: "networkidle0" });
+  await wait(600);
+  await phone.screenshot({ path: path.join(SHOTS, "21-phone-menu.png"), fullPage: true });
+  await phone.tap('.mode-btn[data-mode="custom"]');
+  await wait(400);
+  await phone.$eval("#cans-range", (r) => { r.value = 12; r.dispatchEvent(new Event("input")); });
+  await phone.tap("#start-btn");
+  await wait(600);
+  s = await st(phone);
+  ok("phone: 12 cans as 6 + 6", JSON.stringify(await phone.$$eval("#player-shelf .shelf-row", (rs) => rs.map((r) => r.children.length))) === "[6,6]");
+  ok("phone: shelf fits the screen", await phone.evaluate(() => document.documentElement.scrollWidth <= 375));
+
+  before = s.player.slice();
+  await tapSwap(phone, 0, 4, true);
+  s = await st(phone);
+  ok("phone: tap + tap swaps", s.player[0] === before[4] && s.player[4] === before[0]);
+
+  before = s.player.slice();
+  const t0 = await canCenter(phone, 2);
+  const t1 = await phone.evaluate(() => {
+    const r = document.querySelector('#player-shelf .slot[data-slot="9"]').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  await phone.touchscreen.touchStart(t0.x, t0.y);
+  for (let k = 1; k <= 15; k++) {
+    await phone.touchscreen.touchMove(t0.x + ((t1.x - t0.x) * k) / 15, t0.y + ((t1.y - t0.y) * k) / 15);
+    await wait(16);
+  }
+  await wait(250);
+  await phone.screenshot({ path: path.join(SHOTS, "22-phone-touch-drag.png") });
+  await phone.touchscreen.touchEnd();
+  await wait(600);
+  s = await st(phone);
+  ok("phone: touch drag swaps across rows (3 ↔ 10)", s.player[2] === before[9] && s.player[9] === before[2], JSON.stringify(s.player));
+  ok("phone: page didn't scroll sideways", await phone.evaluate(() => window.scrollX === 0));
+  await phone.tap("#check-btn");
+  await wait(400);
+  await phone.screenshot({ path: path.join(SHOTS, "23-phone-game.png"), fullPage: true });
+  await solve(phone, true);
+  await wait(2600);
+  await phone.screenshot({ path: path.join(SHOTS, "24-phone-win.png"), fullPage: true });
+  ok("phone: win by touch", (await st(phone)).isOver);
