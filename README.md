@@ -104,3 +104,31 @@ Arrange-the-Cans/
 └── README.md
 ```
 
+## 🛠️ Built With
+
+- HTML5 and CSS3 (custom properties, `:has()`, `color-mix()`, `<dialog>`)
+- Vanilla JavaScript (no frameworks, no build step)
+- SVG for every can, the Web Animations API and canvas confetti
+- Pointer Events, Web Audio API, Vibration API, Web Share and Clipboard APIs
+- Service Worker and Web App Manifest
+- Node.js test runner, and Puppeteer for the browser tests
+
+## 📸 Preview
+
+| Menu | Walnut theme |
+|---|---|
+| ![Menu](assets/previews/menu.png) | ![Walnut theme](assets/previews/walnut.png) |
+
+| Win | Phone, 12 cans |
+|---|---|
+| ![Win](assets/previews/win.png) | ![Phone](assets/previews/phone.png) |
+
+## 📄 License
+
+MIT License © 2026 Koustab Koley. See [LICENSE](LICENSE).
+
+## 👤 Author
+
+**Koustab Koley**
+- GitHub: [@KoustabK2006](https://github.com/KoustabK2006/)
+- LinkedIn: [koustab-koley](https://www.linkedin.com/in/koustab-koley/)
