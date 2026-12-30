@@ -229,3 +229,49 @@ async function solve(page, tap) {
   ok("play again starts a new Hard game", !s.isOver && s.cans === 8 && s.checks === 0);
   await page.evaluate(() => leaveGame());
   await wait(300);
+
+  await page.click("#settings-btn");
+  await wait(300);
+  await page.click('#settings-dialog [data-value="walnut"]');
+  await wait(300);
+  ok("theme switches to Walnut", await page.evaluate(() => document.documentElement.dataset.theme === "walnut"));
+  await page.screenshot({ path: path.join(SHOTS, "11-settings.png") });
+  await page.keyboard.press("Escape");
+  await page.click('.mode-btn[data-mode="medium"]');
+  await page.click("#start-btn");
+  await wait(600);
+  await tapSwap(page, 0, 1, false);
+  await page.click("#check-btn");
+  await wait(400);
+  await page.screenshot({ path: path.join(SHOTS, "12-walnut.png") });
+
+  await page.evaluate(() => leaveGame());
+  await page.click('.mode-btn[data-mode="custom"]');
+  await wait(400);
+  await page.$eval("#cans-range", (r) => { r.value = 3; r.dispatchEvent(new Event("input")); });
+  await page.click("#start-btn");
+  await wait(400);
+  for (let k = 0; k < 5; k++) {
+    const t = await st(page);
+    if (t.isOver) break;
+    let done = false;
+    for (let i = 0; i < 3 && !done; i++) for (let j = i + 1; j < 3 && !done; j++) {
+      const p = t.player.slice();
+      [p[i], p[j]] = [p[j], p[i]];
+      const seen = await page.evaluate((key) => game.history.some((h) => h.arrangement.join(",") === key) || game.lastChecked === key, p.join(","));
+      if (p.some((id, x) => id !== t.secret[x]) && !seen) {
+        await tapSwap(page, i, j, false);
+        done = true;
+      }
+    }
+    if (!done) await tapSwap(page, 0, 1, false);
+    await page.click("#check-btn");
+    await wait(300);
+  }
+  await wait(1500);
+  s = await st(page);
+  const lostGrade = await page.$eval("#result-grade", (e) => e.textContent);
+  ok("running out of checks loses with F", s.isOver && (lostGrade === "F" || s.player.every((id, i) => id === s.secret[i])), lostGrade);
+  await page.screenshot({ path: path.join(SHOTS, "13-lose.png"), fullPage: true });
+
+  ok("service worker registered", await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())));
