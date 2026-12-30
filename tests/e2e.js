@@ -322,3 +322,14 @@ async function solve(page, tap) {
   await wait(2600);
   await phone.screenshot({ path: path.join(SHOTS, "24-phone-win.png"), fullPage: true });
   ok("phone: win by touch", (await st(phone)).isOver);
+
+  ok("still nothing stored", await page.evaluate(() => localStorage.length === 0));
+  console.log("\nErrors:", errors.length ? "\n" + errors.join("\n") : "none");
+  const failed = results.filter((r) => !r.pass);
+  console.log(`\n${results.length - failed.length}/${results.length} passed`);
+  await browser.close();
+})().catch((e) => {
+  console.error("CRASH", e);
+  console.log("\nErrors:", errors.join("\n"));
+  process.exit(1);
+});
